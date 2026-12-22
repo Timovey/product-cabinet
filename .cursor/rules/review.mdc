@@ -1,0 +1,12 @@
+---
+description: Repeatable cabinet review against saved baseline findings
+alwaysApply: false
+---
+
+# Ревью
+
+- Полное или повторное ревью репозитория делать по скиллу `.cursor/skills/cabinet-review/SKILL.md`.
+- Сначала читать baseline `.cursor/skills/cabinet-review/baseline-2026-12-22.md` и чеклист `.cursor/skills/cabinet-review/checklist.md`.
+- Код, README, AGENTS и правила в ходе ревью не менять, пока пользователь явно не попросит правки.
+- Каждому пункту baseline дать статус: открыто, исправлено, частично, снято. Новые находки помечать отдельно.
+- Ориентир — текущий код, `public/orders.json` и `npm test`. Если правило расходится с репозиторием, фиксировать дрейф.
