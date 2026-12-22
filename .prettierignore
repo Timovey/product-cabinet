@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-ssr
+coverage
+package-lock.json
+public/invoices
+materials
+.cursor
+README.md
+AGENTS.md

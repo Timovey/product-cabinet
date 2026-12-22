@@ -171,11 +171,7 @@ function repositoryFor(
   }
 }
 
-async function mountDashboard(
-  repository: OrderRepository,
-  withOrderRoute = false,
-  location = '/',
-) {
+async function mountDashboard(repository: OrderRepository, withOrderRoute = false, location = '/') {
   const router = createRouter({
     history: createMemoryHistory(),
     routes: withOrderRoute
@@ -412,9 +408,7 @@ describe('DashboardPage', () => {
   it('writes sort and dir from the mobile controls', async () => {
     const listOrders = vi.fn(async (query: OrderListQuery) => {
       const items =
-        query.sort === 'number'
-          ? [receivedOrder, matchingOrder]
-          : [matchingOrder, receivedOrder]
+        query.sort === 'number' ? [receivedOrder, matchingOrder] : [matchingOrder, receivedOrder]
       return pageOf(items, query)
     })
     const { wrapper, router } = await mountDashboard({
@@ -470,9 +464,7 @@ describe('DashboardPage', () => {
   it('writes sort and dir into the query when the table sort changes', async () => {
     const listOrders = vi.fn(async (query: OrderListQuery) => {
       const items =
-        query.sort === 'number'
-          ? [receivedOrder, matchingOrder]
-          : [matchingOrder, receivedOrder]
+        query.sort === 'number' ? [receivedOrder, matchingOrder] : [matchingOrder, receivedOrder]
       return pageOf(items, query)
     })
     const { wrapper, router } = await mountDashboard({
@@ -599,7 +591,9 @@ describe('DashboardPage unpaid ready offers', () => {
       repositoryFor(unpaidOrders, statsOf(unpaidOrders, unpaidOffer)),
     )
 
-    const highlightedRows = wrapper.get('.dashboard-table').findAll('tbody tr.unpaid-offer-highlight')
+    const highlightedRows = wrapper
+      .get('.dashboard-table')
+      .findAll('tbody tr.unpaid-offer-highlight')
     expect(highlightedRows).toHaveLength(2)
     expect(highlightedRows[0]?.text()).toContain('853940')
     expect(highlightedRows[1]?.text()).toContain('853980')
@@ -617,7 +611,9 @@ describe('DashboardPage unpaid ready offers', () => {
       repositoryFor(unpaidOrders, statsOf(unpaidOrders, unpaidOffer)),
     )
 
-    const highlightedCards = wrapper.get('.dashboard-cards').findAll('.v-card.unpaid-offer-highlight')
+    const highlightedCards = wrapper
+      .get('.dashboard-cards')
+      .findAll('.v-card.unpaid-offer-highlight')
     expect(highlightedCards).toHaveLength(2)
     expect(highlightedCards[0]?.text()).toContain('853940')
     expect(highlightedCards[1]?.text()).toContain('853980')
@@ -674,9 +670,7 @@ describe('DashboardPage cancelled orders', () => {
 
   it('highlights cancelled desktop rows with a distinct class from unpaid offers', async () => {
     const orders = [matchingOrder, unpaidOffer, cancelledOrder]
-    const { wrapper } = await mountDashboard(
-      repositoryFor(orders, statsOf(orders, unpaidOffer)),
-    )
+    const { wrapper } = await mountDashboard(repositoryFor(orders, statsOf(orders, unpaidOffer)))
 
     const cancelledRow = wrapper
       .get('.dashboard-table')
@@ -697,9 +691,7 @@ describe('DashboardPage cancelled orders', () => {
 
   it('highlights cancelled mobile cards with a distinct class from unpaid offers', async () => {
     const orders = [matchingOrder, unpaidOffer, cancelledOrder]
-    const { wrapper } = await mountDashboard(
-      repositoryFor(orders, statsOf(orders, unpaidOffer)),
-    )
+    const { wrapper } = await mountDashboard(repositoryFor(orders, statsOf(orders, unpaidOffer)))
 
     const cancelledCard = wrapper
       .get('.dashboard-cards')
@@ -732,7 +724,9 @@ describe('DashboardPage loading errors and races', () => {
     }
     const { wrapper } = await mountDashboard(repository)
 
-    expect(wrapper.get('[data-testid="dashboard-load-error"]').text()).toContain('Список недоступен')
+    expect(wrapper.get('[data-testid="dashboard-load-error"]').text()).toContain(
+      'Список недоступен',
+    )
     expect(wrapper.find('.dashboard-table').exists()).toBe(false)
     expect(wrapper.text()).not.toContain('В работе')
   })
@@ -766,7 +760,9 @@ describe('DashboardPage loading errors and races', () => {
     await pageTwo!.trigger('click')
     await flushPromises()
 
-    expect(wrapper.get('[data-testid="dashboard-page-error"]').text()).toContain('Страница недоступна')
+    expect(wrapper.get('[data-testid="dashboard-page-error"]').text()).toContain(
+      'Страница недоступна',
+    )
     expect(wrapper.text()).toContain('В работе')
     expect(wrapper.get('.dashboard-table').text()).toContain('853933')
     expect(wrapper.find('[data-testid="dashboard-load-error"]').exists()).toBe(false)

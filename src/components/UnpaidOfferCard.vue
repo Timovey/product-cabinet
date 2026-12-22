@@ -31,11 +31,7 @@ const orderTo = computed(() => props.to ?? orderLocation(props.order.number))
       </v-chip>
     </div>
     <div class="text-h5 mb-2">
-      {{
-        showsOrderTotal(order)
-          ? formatRubFromKopecks(order.pricedTotalKopecks)
-          : NO_AMOUNT
-      }}
+      {{ showsOrderTotal(order) ? formatRubFromKopecks(order.pricedTotalKopecks) : NO_AMOUNT }}
     </div>
     <p v-if="order.paymentDueLabel" class="mb-2 payment-due">
       {{ payUntilAlert(order.paymentDueLabel) }}

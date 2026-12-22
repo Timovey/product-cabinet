@@ -56,7 +56,10 @@ const OPEN_MATCHING_ITEM_STATUSES: ReadonlySet<ItemMatchStatus> = new Set([
 
 const PAYMENT_STATUSES = ['unpaid', 'paid'] as const satisfies readonly PaymentStatus[]
 
-const CANCEL_REASONS = ['nothing_found', 'buyer_rejection'] as const satisfies readonly CancelReason[]
+const CANCEL_REASONS = [
+  'nothing_found',
+  'buyer_rejection',
+] as const satisfies readonly CancelReason[]
 
 const PROCESSING_LABELS = {
   received: 'Заявка получена',

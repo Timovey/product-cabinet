@@ -36,11 +36,7 @@ const orderDtoSharedSchema = {
   items: z.array(orderItemDtoSchema),
 }
 
-function addIssue(
-  ctx: z.RefinementCtx,
-  path: (string | number)[],
-  message: string,
-): void {
+function addIssue(ctx: z.RefinementCtx, path: (string | number)[], message: string): void {
   ctx.addIssue({
     code: 'custom',
     path,
@@ -83,7 +79,11 @@ const orderDtoSchema = z
     }
 
     if (typeof dto.paymentDueAt === 'string') {
-      addIssue(ctx, ['paymentDueAt'], 'Срок оплаты допустим только у неоплаченного готового предложения')
+      addIssue(
+        ctx,
+        ['paymentDueAt'],
+        'Срок оплаты допустим только у неоплаченного готового предложения',
+      )
     }
   })
 

@@ -1,14 +1,7 @@
 import { assertNever } from '../domain/assertNever'
 import { formatIsoDate } from '../domain/dates'
-import {
-  isLinearProcessingStatus,
-  PROCESSING_LABELS,
-} from '../domain/statusSets'
-import type {
-  CancelReason,
-  PaymentStatus,
-  ProcessingStatus,
-} from '../domain/types'
+import { isLinearProcessingStatus, PROCESSING_LABELS } from '../domain/statusSets'
+import type { CancelReason, PaymentStatus, ProcessingStatus } from '../domain/types'
 import {
   CANCELLED_FROM_FALLBACK,
   NEXT_STEP_CANCELLED_BUYER,

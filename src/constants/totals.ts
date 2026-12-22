@@ -15,13 +15,11 @@ const TOTALS_INVOICE_MISSING = 'Счёт ещё не сформирован'
 const TOTALS_INVOICE_MISSING_HINT =
   'Документ появится, когда по заявке будут подобраны товары и рассчитаны цены.'
 const TOTALS_INVOICE_WITHDRAWN = 'Счёт снят'
-const TOTALS_INVOICE_WITHDRAWN_HINT =
-  'Счёт отозван из-за замечания к позиции. Подбор продолжается.'
+const TOTALS_INVOICE_WITHDRAWN_HINT = 'Счёт отозван из-за замечания к позиции. Подбор продолжается.'
 const TOTALS_INVOICE_CANCELLED = 'Счёт не сформирован'
 const TOTALS_INVOICE_CANCELLED_HINT = 'По отменённой заявке документ не выпускается.'
 const TOTALS_INVOICE_SCOPE_PRELIMINARY = 'по подобранным позициям. Итог предварительный.'
-const TOTALS_INVOICE_SCOPE_PARTIAL =
-  'по найденным позициям. Ненайденные позиции в счёт не входят.'
+const TOTALS_INVOICE_SCOPE_PARTIAL = 'по найденным позициям. Ненайденные позиции в счёт не входят.'
 const TOTALS_INVOICE_SCOPE_ALL = 'по всем позициям заявки.'
 const DOWNLOAD_INVOICE = 'Скачать счёт PDF'
 const TOTALS_INVOICE_DOWNLOAD_ERROR = 'Не удалось скачать счёт'

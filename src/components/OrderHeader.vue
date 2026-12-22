@@ -24,10 +24,7 @@ defineProps<{
     <h1 class="text-h4 mb-3">{{ orderNumberTitle(order.number) }}</h1>
     <p class="muted next-step mb-4">{{ order.nextStep }}</p>
     <div class="d-flex flex-wrap ga-2">
-      <v-chip
-        :color="processingChipColor(order.processingStatus)"
-        variant="tonal"
-      >
+      <v-chip :color="processingChipColor(order.processingStatus)" variant="tonal">
         {{ HEADER_PROCESSING_PREFIX }} {{ PROCESSING_LABELS[order.processingStatus] }}
       </v-chip>
       <v-chip :color="paymentChipColor(order.paymentStatus)" variant="tonal">

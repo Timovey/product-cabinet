@@ -14,16 +14,18 @@ describe('sortOrders', () => {
       '853933',
       '853940',
     ])
-    expect(sortOrders(orders, { sort: 'number', dir: 'desc' }).map((order) => order.number)).toEqual([
-      '853940',
-      '853933',
-      '853901',
-    ])
+    expect(
+      sortOrders(orders, { sort: 'number', dir: 'desc' }).map((order) => order.number),
+    ).toEqual(['853940', '853933', '853901'])
     expect(
       sortOrders(
         [
           ...orders,
-          { number: '853955', processingStatus: 'shipping' as const, paymentStatus: 'paid' as const },
+          {
+            number: '853955',
+            processingStatus: 'shipping' as const,
+            paymentStatus: 'paid' as const,
+          },
         ],
         { sort: 'payment', dir: 'asc' },
       ).map((order) => order.number),

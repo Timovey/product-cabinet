@@ -107,9 +107,7 @@ const {
   loadError,
 } = useDashboardOrders({ repository, route, router, listEl })
 
-const tableSortBy = computed(() => [
-  { key: TABLE_KEY_BY_SORT[sort.value], order: dir.value },
-])
+const tableSortBy = computed(() => [{ key: TABLE_KEY_BY_SORT[sort.value], order: dir.value }])
 
 function orderTo(number: string) {
   return orderLocation(number)
@@ -239,7 +237,9 @@ function desktopRowProps({ item }: { item: OrderSummary }) {
           <template #item.pricedTotalKopecks="{ item }">
             <template v-if="showsOrderTotal(item)">
               {{ formatRubFromKopecks(item.pricedTotalKopecks) }}
-              <span v-if="item.totalIsPreliminary" class="muted"> {{ DASHBOARD_PRELIMINARY_MARK }}</span>
+              <span v-if="item.totalIsPreliminary" class="muted">
+                {{ DASHBOARD_PRELIMINARY_MARK }}</span
+              >
             </template>
             <template v-else>
               {{ NO_AMOUNT }}

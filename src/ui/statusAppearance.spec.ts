@@ -6,7 +6,9 @@ import { processingChipColor } from './processingAppearance'
 
 describe('status appearance', () => {
   it('maps every item status to a chip color and tone class', () => {
-    expect(ITEM_STATUSES.map((status) => [status, itemChipColor(status), itemToneClass(status)])).toEqual([
+    expect(
+      ITEM_STATUSES.map((status) => [status, itemChipColor(status), itemToneClass(status)]),
+    ).toEqual([
       ['awaiting', 'warning', 'item-block--attention'],
       ['pending', 'warning', 'item-block--attention'],
       ['matched', 'success', 'item-block--matched'],

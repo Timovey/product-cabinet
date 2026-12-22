@@ -65,12 +65,12 @@ function matchingOrder(): Order {
 
 describe('orderView', () => {
   it('formats matching progress with unavailable and clarification counts', () => {
-    expect(
-      formatMatchingProgress({ matched: 7, total: 8, unavailable: 1 }),
-    ).toBe('7 из 8, 1 не найдена')
-    expect(
-      formatMatchingProgress({ matched: 5, total: 7, unavailable: 1, clarification: 0 }),
-    ).toBe('5 из 7, 1 не найдена')
+    expect(formatMatchingProgress({ matched: 7, total: 8, unavailable: 1 })).toBe(
+      '7 из 8, 1 не найдена',
+    )
+    expect(formatMatchingProgress({ matched: 5, total: 7, unavailable: 1, clarification: 0 })).toBe(
+      '5 из 7, 1 не найдена',
+    )
     expect(showsOrderTotal({ matchedCount: 0, processingStatus: 'received' })).toBe(false)
     expect(showsOrderTotal({ matchedCount: 9, processingStatus: 'matching' })).toBe(true)
     expect(showsOrderTotal({ matchedCount: 0, processingStatus: 'cancelled' })).toBe(false)

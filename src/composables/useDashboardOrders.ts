@@ -1,6 +1,11 @@
 import { computed, nextTick, onMounted, ref, watch, type Ref } from 'vue'
 import type { RouteLocationNormalizedLoaded, Router } from 'vue-router'
-import type { OrderListSort, OrderListSortDir, OrderRepository, OrderStats } from '../data/OrderRepository'
+import type {
+  OrderListSort,
+  OrderListSortDir,
+  OrderRepository,
+  OrderStats,
+} from '../data/OrderRepository'
 import type { OrderSummary } from '../domain/types'
 import { DASHBOARD_LOAD_ERROR } from '../constants/dashboard'
 import {
@@ -235,7 +240,8 @@ function useDashboardOrders(input: {
     void loadDashboard()
   })
   watch(
-    () => [input.route.path, listQuery.value.page, listQuery.value.sort, listQuery.value.dir] as const,
+    () =>
+      [input.route.path, listQuery.value.page, listQuery.value.sort, listQuery.value.dir] as const,
     ([path, nextPage, nextSort, nextDir]) => {
       if (path !== '/') {
         return

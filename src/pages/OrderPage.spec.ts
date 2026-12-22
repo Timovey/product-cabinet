@@ -223,7 +223,9 @@ describe('OrderPage', () => {
     expect(wrapper.text()).toContain('1 из 3')
     expect(wrapper.text()).toContain('Отвод DN160 45°')
     expect(wrapper.text()).toContain('Тройник DN160/110 45°')
-    expect(wrapper.findAll('.item-status').filter((chip) => chip.text() === 'Ожидает подбора')).toHaveLength(2)
+    expect(
+      wrapper.findAll('.item-status').filter((chip) => chip.text() === 'Ожидает подбора'),
+    ).toHaveLength(2)
     expect(wrapper.text()).not.toContain('Предложение поставщика')
     expect(wrapper.text()).toContain(
       'Предварительный учебный счёт по 1 подобранной позиции из 3. Позиции 10 и 11 ожидают подбора и в сумму не входят.',
@@ -394,10 +396,7 @@ describe('OrderPage', () => {
   })
 
   it('returns to the stored dashboard page and sort', async () => {
-    sessionStorage.setItem(
-      'product-cabinet.listQuery',
-      JSON.stringify({ page: 2, sort: 'status' }),
-    )
+    sessionStorage.setItem('product-cabinet.listQuery', JSON.stringify({ page: 2, sort: 'status' }))
     const { wrapper, router } = await mountOrderPage({ number: '853933', current: order })
 
     await wrapper.get('[data-testid="back-to-list"]').trigger('click')
@@ -470,7 +469,8 @@ describe('OrderPage', () => {
     expect(wrapper.text()).toContain('На уточнении')
     expect(wrapper.text()).toContain('Пока нет цены')
     if (
-      wrapper.get('[data-item-id="1"] .v-expansion-panel-title').attributes('aria-expanded') !== 'true'
+      wrapper.get('[data-item-id="1"] .v-expansion-panel-title').attributes('aria-expanded') !==
+      'true'
     ) {
       await expandItem(wrapper, 1)
     }
@@ -590,9 +590,9 @@ describe('OrderPage', () => {
     const { wrapper } = await mountOrderPage({ number: '853933', current: matchingWithPending })
 
     expect(wrapper.findAll('.v-expansion-panel')).toHaveLength(2)
-    expect(wrapper.get('[data-item-id="1"] .v-expansion-panel-title').attributes('aria-expanded')).toBe(
-      'false',
-    )
+    expect(
+      wrapper.get('[data-item-id="1"] .v-expansion-panel-title').attributes('aria-expanded'),
+    ).toBe('false')
     expect(wrapper.text()).toContain('Позиция 1')
     expect(wrapper.text()).toContain('Труба НПВХ для наружной канализации SN4 Ду110, 3 м')
     expect(wrapper.text()).toContain('Подобрано')
@@ -607,18 +607,18 @@ describe('OrderPage', () => {
 
     await expandItem(wrapper, 1)
 
-    expect(wrapper.get('[data-item-id="1"] .v-expansion-panel-title').attributes('aria-expanded')).toBe(
-      'true',
-    )
+    expect(
+      wrapper.get('[data-item-id="1"] .v-expansion-panel-title').attributes('aria-expanded'),
+    ).toBe('true')
     expect(wrapper.text()).toContain('Позиция 1 · в заявке')
     expect(wrapper.text()).toContain('Предложение поставщика')
     expect(wrapper.text()).toContain('Труба ПВХ Sinikon DN110×3,2 SN4, 3000 мм')
     expect(wrapper.text()).toContain('Артикул DEMO-001')
     expect(wrapper.text()).toContain(formatRubFromKopecks(kopecks(203800)))
     expect(wrapper.text()).toContain('2-3 рабочих дня после оплаты')
-    expect(wrapper.get('[data-item-id="10"] .v-expansion-panel-title').attributes('aria-expanded')).toBe(
-      'false',
-    )
+    expect(
+      wrapper.get('[data-item-id="10"] .v-expansion-panel-title').attributes('aria-expanded'),
+    ).toBe('false')
 
     await expandItem(wrapper, 10)
 
@@ -626,6 +626,97 @@ describe('OrderPage', () => {
     expect(wrapper.text()).toContain('Предложение по этой позиции ещё не готово')
     expect(wrapper.text()).toContain('Не входит в итог')
     expect(wrapper.text()).toContain('Станет известен после подбора')
+  })
+
+  it('collapses opened items when the order number changes', async () => {
+    const firstOrder: Order = {
+      ...order,
+      items: [
+        {
+          id: 1,
+          clientName: 'Труба НПВХ для наружной канализации SN4 Ду110, 3 м',
+          supplierName: 'Труба ПВХ Sinikon DN110×3,2 SN4, 3000 мм',
+          supplierSku: 'DEMO-001',
+          quantity: 8,
+          unit: 'шт.',
+          unitPriceKopecks: kopecks(203800),
+          lineTotalKopecks: kopecks(1630400),
+          shippingEta: '2-3 рабочих дня после оплаты',
+          status: 'matched',
+        },
+      ],
+    }
+    const secondOrder: Order = {
+      ...firstOrder,
+      number: '853945',
+      items: [
+        {
+          id: 1,
+          clientName: 'Воздуховод круглый 160 мм',
+          supplierName: 'Воздуховод оцинкованный 160 мм',
+          supplierSku: 'VENT-001',
+          quantity: 6,
+          unit: 'м',
+          unitPriceKopecks: kopecks(150000),
+          lineTotalKopecks: kopecks(900000),
+          shippingEta: '3-4 рабочих дня после оплаты',
+          status: 'matched',
+        },
+      ],
+    }
+    const repository: OrderRepository = {
+      async listOrders() {
+        return { items: [], total: 0, page: 1, pageSize: 5 }
+      },
+      async getOrderStats() {
+        return { inProgress: 0, waitingPayment: 0, unpaidReadyOffer: null }
+      },
+      async getOrder(number) {
+        return number === '853945' ? secondOrder : firstOrder
+      },
+      async getInvoiceFile() {
+        return null
+      },
+      async rejectOrder() {
+        throw new Error('not used')
+      },
+      async remarkItems() {
+        throw new Error('not used')
+      },
+    }
+    const router = createRouter({
+      history: createMemoryHistory(),
+      routes: [
+        { path: '/', component: { template: '<div>dashboard</div>' } },
+        { path: '/orders/:number', component: OrderPage, props: true },
+      ],
+    })
+    await router.push('/orders/853933')
+    await router.isReady()
+    const wrapper = mount(OrderPage, {
+      props: { number: '853933' },
+      attachTo: document.body,
+      global: {
+        plugins: [router, vuetify],
+        provide: { [orderRepositoryKey]: repository },
+      },
+    })
+    await flushPromises()
+
+    await expandItem(wrapper, 1)
+    expect(
+      wrapper.get('[data-item-id="1"] .v-expansion-panel-title').attributes('aria-expanded'),
+    ).toBe('true')
+
+    await wrapper.setProps({ number: '853945' })
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Заявка №853945')
+    expect(wrapper.text()).toContain('Воздуховод круглый 160 мм')
+    expect(
+      wrapper.get('[data-item-id="1"] .v-expansion-panel-title').attributes('aria-expanded'),
+    ).toBe('false')
+    expect(wrapper.text()).not.toContain('Предложение поставщика')
   })
 
   it('shows training order 853945 with a pending and an unavailable item', async () => {
@@ -745,7 +836,9 @@ describe('OrderPage', () => {
     })
     await flushPromises()
 
-    expect(wrapper.get('[data-testid="order-load-error"]').text()).toContain('Заявка №000000 не найдена')
+    expect(wrapper.get('[data-testid="order-load-error"]').text()).toContain(
+      'Заявка №000000 не найдена',
+    )
   })
 })
 
