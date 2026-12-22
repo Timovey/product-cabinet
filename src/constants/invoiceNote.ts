@@ -1,0 +1,39 @@
+const INVOICE_NOTE_PRELIMINARY_PREFIX = 'Предварительный учебный счёт по'
+const INVOICE_NOTE_PARTIAL_PREFIX = 'Учебный счёт по'
+const INVOICE_NOTE_ALL_PREFIX = 'Учебный счёт по всем'
+const INVOICE_NOTE_MATCHED_ONE = 'подобранной позиции'
+const INVOICE_NOTE_MATCHED_MANY = 'подобранным позициям'
+const INVOICE_NOTE_FOUND_ONE = 'найденной позиции'
+const INVOICE_NOTE_FOUND_MANY = 'найденным позициям'
+const INVOICE_NOTE_PENDING_ONE = 'ожидает подбора и в сумму не входит'
+const INVOICE_NOTE_PENDING_MANY = 'ожидают подбора и в сумму не входят'
+const INVOICE_NOTE_UNAVAILABLE_ONE = 'не найдена и в сумму не входит'
+const INVOICE_NOTE_UNAVAILABLE_MANY = 'не найдены и в сумму не входят'
+const INVOICE_NOTE_CLARIFICATION_ONE = 'на уточнении и в сумму не входит'
+const INVOICE_NOTE_CLARIFICATION_MANY = 'на уточнении и в сумму не входят'
+const INVOICE_NOTE_PAYMENT_RECEIVED = 'Оплата поступила.'
+const INVOICE_NOTE_PAYMENT_MISSING = 'Оплата не поступила.'
+const INVOICE_NOTE_TRAINING_ONLY = 'Не для реальных платежей.'
+const INVOICE_NOTE_ITEM_ONE = 'Позиция'
+const INVOICE_NOTE_ITEM_MANY = 'Позиции'
+
+export {
+  INVOICE_NOTE_ALL_PREFIX,
+  INVOICE_NOTE_CLARIFICATION_MANY,
+  INVOICE_NOTE_CLARIFICATION_ONE,
+  INVOICE_NOTE_FOUND_MANY,
+  INVOICE_NOTE_FOUND_ONE,
+  INVOICE_NOTE_ITEM_MANY,
+  INVOICE_NOTE_ITEM_ONE,
+  INVOICE_NOTE_MATCHED_MANY,
+  INVOICE_NOTE_MATCHED_ONE,
+  INVOICE_NOTE_PARTIAL_PREFIX,
+  INVOICE_NOTE_PAYMENT_MISSING,
+  INVOICE_NOTE_PAYMENT_RECEIVED,
+  INVOICE_NOTE_PENDING_MANY,
+  INVOICE_NOTE_PENDING_ONE,
+  INVOICE_NOTE_PRELIMINARY_PREFIX,
+  INVOICE_NOTE_TRAINING_ONLY,
+  INVOICE_NOTE_UNAVAILABLE_MANY,
+  INVOICE_NOTE_UNAVAILABLE_ONE,
+}

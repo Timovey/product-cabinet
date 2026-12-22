@@ -1,0 +1,260 @@
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+.muted {
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+
+.order-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrap-text,
+.next-step,
+.invoice-note {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.next-step {
+  white-space: normal;
+}
+
+.dashboard-order-list {
+  scroll-margin-top: 72px;
+}
+
+.dashboard-table {
+  overflow-x: auto;
+}
+
+.dashboard-table tbody tr {
+  cursor: pointer;
+}
+
+.dashboard-table tbody tr.unpaid-offer-highlight td {
+  background: rgba(var(--v-theme-warning), 0.12);
+}
+
+.dashboard-cards .v-card.unpaid-offer-highlight {
+  background: rgba(var(--v-theme-warning), 0.08);
+  border-color: rgba(var(--v-theme-warning), 0.45);
+}
+
+.dashboard-table tbody tr.cancelled-order-highlight td {
+  background: rgba(var(--v-theme-error), 0.08);
+}
+
+.dashboard-cards .v-card.cancelled-order-highlight {
+  background: rgba(var(--v-theme-error), 0.06);
+  border-color: rgba(var(--v-theme-error), 0.32);
+}
+
+.dashboard-table > .v-table__wrapper > table > thead > tr > th,
+.dashboard-table > .v-table__wrapper > table > tbody > tr > td {
+  padding: 16px 20px;
+}
+
+.dashboard-table .next-step {
+  display: block;
+  max-width: 22rem;
+}
+
+.invoice-btn,
+.open-order-btn {
+  width: 100%;
+}
+
+.order-reject {
+  width: 100%;
+}
+
+.item-list {
+  min-width: 0;
+}
+
+.item-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item-panels.v-expansion-panels {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: stretch;
+}
+
+.item-panels .v-expansion-panel--active:not(:first-child),
+.item-panels .v-expansion-panel--active + .v-expansion-panel {
+  margin-top: 0;
+}
+
+.item-block {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  overflow: hidden;
+}
+
+.item-block--matched {
+  background: rgb(var(--v-theme-surface));
+}
+
+.item-block--attention {
+  background: rgba(var(--v-theme-warning), 0.12);
+  border-color: rgba(var(--v-theme-warning), 0.28);
+}
+
+.item-block--unavailable {
+  background: rgba(var(--v-theme-error), 0.1);
+  border-color: rgba(var(--v-theme-error), 0.28);
+}
+
+.item-title.v-expansion-panel-title {
+  min-height: 0;
+  padding: 12px 16px;
+  align-items: center;
+}
+
+.item-block.v-expansion-panel--active > .item-title.v-expansion-panel-title {
+  min-height: 0;
+  padding-bottom: 4px;
+}
+
+.item-panels .v-expansion-panel-text__wrapper {
+  padding: 0 16px 16px;
+}
+
+.item-summary {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  width: 100%;
+  min-width: 0;
+  padding-inline-end: 8px;
+}
+
+.item-summary-main {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.item-name {
+  min-width: 0;
+}
+
+.item-name--collapsed {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.item-title.v-expansion-panel-title .v-expansion-panel-title__icon {
+  flex-shrink: 0;
+}
+
+.item-summary-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 12px;
+  flex: 0 1 auto;
+}
+
+.item-summary-price {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.item-summary-excluded {
+  flex-basis: 100%;
+  text-align: end;
+}
+
+.item-status {
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+}
+
+.item-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.item-metric {
+  min-width: 0;
+}
+
+.item-metric--eta {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 600px) {
+  .invoice-btn,
+  .open-order-btn {
+    width: auto;
+  }
+}
+
+@media (min-width: 960px) {
+  .item-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px 20px;
+  }
+
+  .item-metric--eta {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    width: min(1120px, calc(100% - 20px));
+    padding-top: 16px;
+  }
+
+  .item-title.v-expansion-panel-title {
+    padding: 12px 14px;
+  }
+
+  .item-panels .v-expansion-panel-text__wrapper {
+    padding: 0 14px 14px;
+  }
+
+  .item-summary-side {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .item-summary-price {
+    white-space: normal;
+  }
+
+  .item-summary-excluded {
+    text-align: start;
+  }
+}
