@@ -4,7 +4,7 @@
 
 ## Контекст
 
-- Фронтенд-прототип кабинета покупателя: дашборд заявок и карточка заявки. Демо публикуется на Surge, шаги — в `README.md`.
+- Фронтенд-прототип кабинета покупателя: дашборд заявок и карточка заявки. Демо публикуется на Netlify, шаги — в `README.md`.
 - `materials/` — исходник задания. Приложение читает `public/orders.json` и `public/invoices/`. Отдельного генератора учебного JSON нет.
 - Обработка: `received` → `matching` → `offer_ready` → `shipping` → `completed`. Если не найдена ни одна позиция — `cancelled` (`nothing_found`). Покупатель может отказаться от неоплаченной заявки в `received` / `matching` / `offer_ready`: `cancelled` (`buyer_rejection`). Оплата: `unpaid` | `paid`.
 - Статус позиции: `awaiting` | `pending` | `matched` | `unavailable` | `clarification`. Замечание к подобранной позиции неоплаченного `offer_ready` ставит `clarification` и возвращает заявку в `matching`. Пока есть `clarification`, заявка остаётся в `matching`. `unavailable` — исход поставщика, не замечание.
