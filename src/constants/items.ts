@@ -2,8 +2,7 @@ const ITEMS_TITLE = 'Товарные позиции'
 const ITEMS_LEAD = 'Сначала позиция из вашей заявки, ниже — предложенный товар поставщика.'
 const ITEMS_IN_REQUEST = 'в заявке'
 const ITEMS_SUPPLIER_OFFER = 'Предложение поставщика'
-const ITEMS_PENDING_COPY =
-  'Предложение по этой позиции ещё не готово. Цена появится после подбора.'
+const ITEMS_PENDING_COPY = 'Предложение по этой позиции ещё не готово. Цена появится после подбора.'
 const ITEMS_UNAVAILABLE_COPY =
   'Товар не найден. Предложения нет, цены нет, позиция не входит в итог и не считается бесплатной.'
 const ITEMS_CLARIFICATION_COPY =

@@ -27,11 +27,7 @@ function matchedItem(id: number) {
   }
 }
 
-function order(
-  number: string,
-  processingStatus: string,
-  paymentStatus: string,
-) {
+function order(number: string, processingStatus: string, paymentStatus: string) {
   const base = {
     number,
     processingStatus,
@@ -143,10 +139,7 @@ describe('MockOrderAdapter', () => {
       vi.fn(async () => ({
         ok: true,
         json: async () => ({
-          orders: [
-            ...pagedPayload.orders,
-            order('853990', 'cancelled', 'unpaid'),
-          ],
+          orders: [...pagedPayload.orders, order('853990', 'cancelled', 'unpaid')],
         }),
       })),
     )
@@ -195,10 +188,7 @@ describe('MockOrderAdapter', () => {
       vi.fn(async () => ({
         ok: true,
         json: async () => ({
-          orders: [
-            order('853990', 'cancelled', 'unpaid'),
-            ...pagedPayload.orders,
-          ],
+          orders: [order('853990', 'cancelled', 'unpaid'), ...pagedPayload.orders],
         }),
       })),
     )

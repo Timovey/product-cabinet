@@ -29,10 +29,4 @@ function showsOrderTotal(order: {
   return order.matchedCount > 0 && order.processingStatus !== 'cancelled'
 }
 
-export {
-  clarificationCount,
-  matchedCount,
-  matchingStillOpen,
-  showsOrderTotal,
-  unavailableCount,
-}
+export { clarificationCount, matchedCount, matchingStillOpen, showsOrderTotal, unavailableCount }

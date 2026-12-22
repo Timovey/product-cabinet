@@ -166,7 +166,9 @@ function collapsedPrice(item: OrderItem): string {
             <div class="item-metric item-metric--eta">
               <div class="text-caption muted">{{ ITEMS_SHIPPING_ETA }}</div>
               <div v-if="item.shippingEta" class="wrap-text">{{ item.shippingEta }}</div>
-              <div v-else-if="isUnavailableItem(item)" class="muted wrap-text">{{ ITEMS_NO_OFFER }}</div>
+              <div v-else-if="isUnavailableItem(item)" class="muted wrap-text">
+                {{ ITEMS_NO_OFFER }}
+              </div>
               <div v-else-if="isClarificationItem(item)" class="muted wrap-text">
                 {{ ITEMS_ETA_AFTER_CLARIFICATION }}
               </div>

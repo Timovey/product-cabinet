@@ -22,9 +22,7 @@ function toOrderView(order: Order): OrderView {
   const paymentDueLabel = paymentDueAt ? formatIsoDate(paymentDueAt) : null
   const cancelReason = cancelReasonOf(order)
 
-  const invoice = order.invoice
-    ? { ...order.invoice, note: buildInvoiceNote(order) }
-    : null
+  const invoice = order.invoice ? { ...order.invoice, note: buildInvoiceNote(order) } : null
 
   return {
     number: order.number,

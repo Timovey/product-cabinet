@@ -205,7 +205,10 @@ function isUserFacingText(value) {
 }
 
 function normalizeValue(value) {
-  return value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+  return value
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
 }
 
 function levenshtein(left, right) {
@@ -241,7 +244,9 @@ const constants = [
     .flatMap((dir) => walk(join(root, dir)))
     .filter((file) => file.endsWith('.ts'))
     .flatMap(collectConstants),
-  ...walk(join(root, vueScanDir)).filter((file) => file.endsWith('.vue')).flatMap(collectConstants),
+  ...walk(join(root, vueScanDir))
+    .filter((file) => file.endsWith('.vue'))
+    .flatMap(collectConstants),
 ]
 const errors = []
 const warnings = []
@@ -280,10 +285,10 @@ for (let i = 0; i < constants.length; i += 1) {
       /(BUTTON|ACTION|TITLE|CONFIRM)/.test(right.name) &&
       (leftNorm.includes(rightNorm) || rightNorm.includes(leftNorm))
     const statusVsProgress =
-      (left.name.startsWith('ITEM_STATUS_LABELS.') && right.name.startsWith('MATCHING_PROGRESS_')) ||
+      (left.name.startsWith('ITEM_STATUS_LABELS.') &&
+        right.name.startsWith('MATCHING_PROGRESS_')) ||
       (right.name.startsWith('ITEM_STATUS_LABELS.') && left.name.startsWith('MATCHING_PROGRESS_'))
-    const loadErrorPair =
-      left.name.endsWith('LOAD_ERROR') && right.name.endsWith('LOAD_ERROR')
+    const loadErrorPair = left.name.endsWith('LOAD_ERROR') && right.name.endsWith('LOAD_ERROR')
 
     if (!sameFile && nameScore >= similarNameThreshold && !pluralPair && !actionPair) {
       warnings.push(

@@ -1,8 +1,4 @@
-import {
-  appendHistory,
-  cloneItem,
-  cloneOrder,
-} from './statusHistory'
+import { appendHistory, cloneItem, cloneOrder } from './statusHistory'
 import {
   BUYER_CAN_REJECT_PROCESSING,
   isLinearProcessingStatus,
@@ -114,7 +110,9 @@ function remarkItems(order: Order, itemIds: readonly number[]): Order {
   for (const itemId of uniqueIds) {
     const item = itemsById.get(itemId)
     if (!item || !canRemarkItem(order, item)) {
-      throw new OrderActionError('Замечание можно оставить только к подобранной позиции готового предложения')
+      throw new OrderActionError(
+        'Замечание можно оставить только к подобранной позиции готового предложения',
+      )
     }
   }
 
@@ -132,10 +130,4 @@ function remarkItems(order: Order, itemIds: readonly number[]): Order {
   }
 }
 
-export {
-  canRejectOrder,
-  canRemarkItem,
-  OrderActionError,
-  rejectOrder,
-  remarkItems,
-}
+export { canRejectOrder, canRemarkItem, OrderActionError, rejectOrder, remarkItems }

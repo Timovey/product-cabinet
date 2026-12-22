@@ -1,9 +1,5 @@
 import { mapOrderDto } from './mapOrder'
-import {
-  parseOrderDto,
-  parseOrderListPageDto,
-  parseOrderStatsDto,
-} from './dto'
+import { parseOrderDto, parseOrderListPageDto, parseOrderStatsDto } from './dto'
 import {
   OrderNotFoundError,
   type InvoiceFile,
@@ -48,7 +44,9 @@ class HttpOrderAdapter implements OrderRepository {
       sort: resolveListSort(query.sort),
       dir: resolveListSortDir(query.dir),
     })
-    const payload = parseOrderListPageDto(await this.requestJson(`${this.baseUrl}/orders?${params}`))
+    const payload = parseOrderListPageDto(
+      await this.requestJson(`${this.baseUrl}/orders?${params}`),
+    )
 
     return {
       items: payload.items.map((dto) => toOrderSummary(mapOrderDto(dto, this.baseUrl))),
@@ -135,10 +133,7 @@ class HttpOrderAdapter implements OrderRepository {
     return mapOrderDto(parseOrderDto(payload), this.baseUrl)
   }
 
-  private async requestJson(
-    url: string,
-    notFound?: { orderNumber: string },
-  ): Promise<unknown> {
+  private async requestJson(url: string, notFound?: { orderNumber: string }): Promise<unknown> {
     const response = await fetch(url)
 
     if (response.status === 404) {

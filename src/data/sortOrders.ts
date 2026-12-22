@@ -35,10 +35,7 @@ function compareOrdersByStatus(
   return compareOrderNumbers(left.number, right.number)
 }
 
-function compareOrdersByNumber(
-  left: { number: string },
-  right: { number: string },
-): number {
+function compareOrdersByNumber(left: { number: string }, right: { number: string }): number {
   return compareOrderNumbers(left.number, right.number)
 }
 
@@ -94,10 +91,7 @@ function compareOrders(
 
 function sortOrders<
   T extends { processingStatus: ProcessingStatus; paymentStatus: PaymentStatus; number: string },
->(
-  orders: readonly T[],
-  options: { sort?: string; dir?: string } = {},
-): T[] {
+>(orders: readonly T[], options: { sort?: string; dir?: string } = {}): T[] {
   const resolvedSort = resolveListSort(options.sort)
   const multiplier = resolveListSortDir(options.dir) === 'desc' ? -1 : 1
   return [...orders].sort((left, right) => multiplier * compareOrders(left, right, resolvedSort))

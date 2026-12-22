@@ -61,7 +61,9 @@ function unavailableItem(id: number): OrderItem {
   }
 }
 
-function offerOrder(items: OrderItem[] = [matchedItem(1), matchedItem(2, 2000)]): UnpaidReadyOfferOrder {
+function offerOrder(
+  items: OrderItem[] = [matchedItem(1), matchedItem(2, 2000)],
+): UnpaidReadyOfferOrder {
   return {
     number: '853940',
     processingStatus: 'offer_ready',
@@ -144,16 +146,16 @@ describe('status', () => {
   })
 
   it('asks for payment when offer is ready and unpaid', () => {
-    expect(
-      nextStepText({ processingStatus: 'offer_ready', paymentStatus: 'unpaid' }),
-    ).toContain('оплатите счёт')
+    expect(nextStepText({ processingStatus: 'offer_ready', paymentStatus: 'unpaid' })).toContain(
+      'оплатите счёт',
+    )
   })
 
   it('shows the cancelled buyer label', () => {
     expect(PROCESSING_LABELS.cancelled).toBe('Заявка отменена')
-    expect(
-      nextStepText({ processingStatus: 'cancelled', paymentStatus: 'unpaid' }),
-    ).toContain('Заявка отменена')
+    expect(nextStepText({ processingStatus: 'cancelled', paymentStatus: 'unpaid' })).toContain(
+      'Заявка отменена',
+    )
   })
 
   it('asks to pay by the due date otherwise prices may change', () => {
@@ -176,17 +178,33 @@ describe('status', () => {
   })
 
   it('treats only offer_ready unpaid orders as unpaid ready offers', () => {
-    expect(isUnpaidReadyOffer({ processingStatus: 'offer_ready', paymentStatus: 'unpaid' })).toBe(true)
-    expect(isUnpaidReadyOffer({ processingStatus: 'matching', paymentStatus: 'unpaid' })).toBe(false)
-    expect(isUnpaidReadyOffer({ processingStatus: 'offer_ready', paymentStatus: 'paid' })).toBe(false)
-    expect(isUnpaidReadyOffer({ processingStatus: 'cancelled', paymentStatus: 'unpaid' })).toBe(false)
+    expect(isUnpaidReadyOffer({ processingStatus: 'offer_ready', paymentStatus: 'unpaid' })).toBe(
+      true,
+    )
+    expect(isUnpaidReadyOffer({ processingStatus: 'matching', paymentStatus: 'unpaid' })).toBe(
+      false,
+    )
+    expect(isUnpaidReadyOffer({ processingStatus: 'offer_ready', paymentStatus: 'paid' })).toBe(
+      false,
+    )
+    expect(isUnpaidReadyOffer({ processingStatus: 'cancelled', paymentStatus: 'unpaid' })).toBe(
+      false,
+    )
   })
 
   it('picks the first unpaid ready offer in list order', () => {
     const first = findFirstUnpaidReadyOffer([
       { number: '853933', processingStatus: 'matching' as const, paymentStatus: 'unpaid' as const },
-      { number: '853940', processingStatus: 'offer_ready' as const, paymentStatus: 'unpaid' as const },
-      { number: '853941', processingStatus: 'offer_ready' as const, paymentStatus: 'unpaid' as const },
+      {
+        number: '853940',
+        processingStatus: 'offer_ready' as const,
+        paymentStatus: 'unpaid' as const,
+      },
+      {
+        number: '853941',
+        processingStatus: 'offer_ready' as const,
+        paymentStatus: 'unpaid' as const,
+      },
     ])
 
     expect(first?.number).toBe('853940')
@@ -243,15 +261,13 @@ describe('buyer reject and remark transitions', () => {
       'Заявка отменена',
     ])
     expect(statusTrackIndex('cancelled', 'matching')).toBe(1)
-    expect(resolveCancelledFrom({
-      processingStatus: 'cancelled',
-      cancelledFrom: 'matching',
-      statusHistory: [
-        { status: 'received' },
-        { status: 'matching' },
-        { status: 'cancelled' },
-      ],
-    })).toBe('matching')
+    expect(
+      resolveCancelledFrom({
+        processingStatus: 'cancelled',
+        cancelledFrom: 'matching',
+        statusHistory: [{ status: 'received' }, { status: 'matching' }, { status: 'cancelled' }],
+      }),
+    ).toBe('matching')
   })
 
   it('allows remarks only on matched items of an unpaid ready offer', () => {
@@ -300,9 +316,7 @@ describe('buyer reject and remark transitions', () => {
   })
 
   it('does not treat unavailable items as remark targets', () => {
-    expect(() =>
-      remarkItems(offerOrder([unavailableItem(1)]), [1]),
-    ).toThrow(OrderActionError)
+    expect(() => remarkItems(offerOrder([unavailableItem(1)]), [1])).toThrow(OrderActionError)
   })
 
   it('rejects invalid remark and reject actions', () => {

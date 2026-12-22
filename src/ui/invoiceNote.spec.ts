@@ -99,10 +99,7 @@ describe('invoiceNote', () => {
 
   it('names a single pending item by number from order data', () => {
     const note = buildInvoiceNote(
-      matchingOrder([
-        matchedItem(1, 'Труба'),
-        pendingItem(10, 'Тройник DN160/110 45°'),
-      ]),
+      matchingOrder([matchedItem(1, 'Труба'), pendingItem(10, 'Тройник DN160/110 45°')]),
     )
 
     expect(note).toContain('1 подобранной позиции из 2')

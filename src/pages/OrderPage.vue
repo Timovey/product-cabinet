@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import { useRoute, useRouter } from 'vue-router'
-import {
-  BACK_TO_LIST,
-  ORDER_TRAINING_FOOTER,
-} from '../constants/order'
+import { BACK_TO_LIST, ORDER_TRAINING_FOOTER } from '../constants/order'
 import { canRejectOrder } from '../domain/status'
 import { useOrderCard } from '../composables/useOrderCard'
 import { useOrderRepository } from '../composables/useOrders'
@@ -56,7 +53,9 @@ const {
     <v-alert v-else-if="error" type="error" data-testid="order-load-error">{{ error }}</v-alert>
 
     <div v-else-if="order" class="d-flex flex-column ga-4">
-      <v-alert v-if="actionError" type="error" data-testid="order-action-error">{{ actionError }}</v-alert>
+      <v-alert v-if="actionError" type="error" data-testid="order-action-error">{{
+        actionError
+      }}</v-alert>
       <OrderHeader :order="order" />
       <StatusTrack :status="order.processingStatus" :cancelled-from="order.cancelledFrom" />
       <OrderReject
@@ -72,12 +71,7 @@ const {
           <OrderTotals :order="order" />
         </v-col>
       </v-row>
-      <ItemList
-        :items="order.items"
-        :order="order"
-        :remarking="remarking"
-        @remark="remarkItem"
-      />
+      <ItemList :items="order.items" :order="order" :remarking="remarking" @remark="remarkItem" />
       <p class="muted">{{ ORDER_TRAINING_FOOTER }}</p>
     </div>
   </div>

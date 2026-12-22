@@ -72,10 +72,7 @@ describe('stored list query', () => {
   })
 
   it('restores asc when an older stored query has no dir', () => {
-    sessionStorage.setItem(
-      'product-cabinet.listQuery',
-      JSON.stringify({ page: 2, sort: 'status' }),
-    )
+    sessionStorage.setItem('product-cabinet.listQuery', JSON.stringify({ page: 2, sort: 'status' }))
 
     expect(readStoredListQuery()).toEqual({ page: 2, sort: 'status', dir: 'asc' })
   })

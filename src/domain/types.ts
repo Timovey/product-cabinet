@@ -1,12 +1,7 @@
 import type { Kopecks } from './money'
 
 type ProcessingStatus =
-  | 'received'
-  | 'matching'
-  | 'offer_ready'
-  | 'shipping'
-  | 'completed'
-  | 'cancelled'
+  'received' | 'matching' | 'offer_ready' | 'shipping' | 'completed' | 'cancelled'
 
 type LinearProcessingStatus = Exclude<ProcessingStatus, 'cancelled'>
 

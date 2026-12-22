@@ -26,12 +26,7 @@ import {
   TOTALS_TITLE,
 } from '../constants/totals'
 import { NEXT_STEP_CANCELLED_BUYER } from '../constants/nextStep'
-import {
-  cancelReasonLine,
-  invoiceDownloadHint,
-  invoiceTitle,
-  payUntilAlert,
-} from '../ui/orderText'
+import { cancelReasonLine, invoiceDownloadHint, invoiceTitle, payUntilAlert } from '../ui/orderText'
 import { formatRubFromKopecks } from '../domain/money'
 import { showsOrderTotal } from '../domain/orderView'
 import { CANCEL_REASON_LABELS, isCancelled, isUnpaidReadyOffer } from '../domain/status'
@@ -46,8 +41,7 @@ const downloading = ref(false)
 const downloadError = ref('')
 
 const isPartialOffer = computed(
-  () =>
-    props.order.processingStatus === 'offer_ready' && props.order.unavailableCount > 0,
+  () => props.order.processingStatus === 'offer_ready' && props.order.unavailableCount > 0,
 )
 
 const cancelledCopy = computed(() => {
@@ -116,16 +110,14 @@ async function downloadInvoice() {
       {{ totalCaption }}
     </div>
     <div class="text-h4 mb-3">
-      {{
-        showsOrderTotal(order)
-          ? formatRubFromKopecks(order.pricedTotalKopecks)
-          : NO_AMOUNT
-      }}
+      {{ showsOrderTotal(order) ? formatRubFromKopecks(order.pricedTotalKopecks) : NO_AMOUNT }}
     </div>
 
     <v-alert v-if="isCancelled(order)" type="error" variant="tonal" class="mb-4">
       {{ cancelledCopy }}
-      <span v-if="order.cancelReason"> {{ cancelReasonLine(CANCEL_REASON_LABELS[order.cancelReason]) }}</span>
+      <span v-if="order.cancelReason">
+        {{ cancelReasonLine(CANCEL_REASON_LABELS[order.cancelReason]) }}</span
+      >
     </v-alert>
     <v-alert v-else-if="order.totalIsPreliminary" type="warning" variant="tonal" class="mb-4">
       {{ TOTALS_PRELIMINARY_ALERT }}

@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import {
-  isCancelled,
-  statusTrackIndex,
-  statusTrackSteps,
-} from '../domain/status'
+import { isCancelled, statusTrackIndex, statusTrackSteps } from '../domain/status'
 import { cancelledFromText } from '../ui/nextStep'
 import type { ProcessingStatus } from '../domain/types'
 
