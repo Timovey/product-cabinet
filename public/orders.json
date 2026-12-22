@@ -1,0 +1,875 @@
+{
+  "orders": [
+    {
+      "number": "853901",
+      "processingStatus": "received",
+      "paymentStatus": "unpaid",
+      "payer": {
+        "name": "ООО Учебный покупатель",
+        "inn": "0000000000",
+        "kpp": "000000000",
+        "address": "Учебный адрес, дом 0",
+        "email": "buyer@example.com",
+        "isFictional": true,
+        "note": "Вымышленные учебные реквизиты. Не для реальных платежей."
+      },
+      "invoice": null,
+      "items": [
+        {
+          "id": 1,
+          "clientName": "Краска интерьерная белая матовая, 10 л",
+          "supplierName": null,
+          "supplierSku": null,
+          "quantity": 8,
+          "unit": "шт.",
+          "unitPriceKopecks": null,
+          "lineTotalKopecks": null,
+          "shippingEta": null,
+          "status": "awaiting"
+        },
+        {
+          "id": 2,
+          "clientName": "Грунтовка глубокого проникновения, 10 л",
+          "supplierName": null,
+          "supplierSku": null,
+          "quantity": 6,
+          "unit": "шт.",
+          "unitPriceKopecks": null,
+          "lineTotalKopecks": null,
+          "shippingEta": null,
+          "status": "awaiting"
+        },
+        {
+          "id": 3,
+          "clientName": "Ламинат 32 класс, 8 мм, дуб",
+          "supplierName": null,
+          "supplierSku": null,
+          "quantity": 45,
+          "unit": "м²",
+          "unitPriceKopecks": null,
+          "lineTotalKopecks": null,
+          "shippingEta": null,
+          "status": "awaiting"
+        }
+      ],
+      "paymentDueAt": null
+    },
+    {
+      "number": "853933",
+      "processingStatus": "matching",
+      "paymentStatus": "unpaid",
+      "payer": {
+        "name": "ООО Учебный покупатель",
+        "inn": "0000000000",
+        "kpp": "000000000",
+        "address": "Учебный адрес, дом 0",
+        "email": "buyer@example.com",
+        "isFictional": true,
+        "note": "Вымышленные учебные реквизиты. Не для реальных платежей."
+      },
+      "invoice": {
+        "number": "DEMO-853933",
+        "filename": "invoice-853933.pdf",
+        "url": "invoices/invoice-853933.pdf",
+        "isTraining": true,
+        "note": "Предварительный учебный счёт по 9 подобранным позициям из 11. Позиции 10 и 11 ожидают подбора и в сумму не входят. Не для реальных платежей."
+      },
+      "items": [
+        {
+          "id": 1,
+          "clientName": "Труба НПВХ для наружной канализации SN4 Ду110, 3 м",
+          "supplierName": "Труба ПВХ Sinikon DN110×3,2 SN4, 3000 мм",
+          "supplierSku": "DEMO-001",
+          "quantity": 8,
+          "unit": "шт.",
+          "unitPriceKopecks": 203800,
+          "lineTotalKopecks": 1630400,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 2,
+          "clientName": "Труба НПВХ SN4 Ду110, 2 м",
+          "supplierName": "Труба ПВХ для наружной канализации DN110 SN4, 2000 мм",
+          "supplierSku": "DEMO-002",
+          "quantity": 32,
+          "unit": "шт.",
+          "unitPriceKopecks": 90500,
+          "lineTotalKopecks": 2896000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 3,
+          "clientName": "Отвод DN110 45°",
+          "supplierName": "Отвод ПВХ для наружной канализации DN110, 45°",
+          "supplierSku": "DEMO-003",
+          "quantity": 12,
+          "unit": "шт.",
+          "unitPriceKopecks": 41000,
+          "lineTotalKopecks": 492000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 4,
+          "clientName": "Отвод DN110 87°",
+          "supplierName": "Отвод ПВХ для наружной канализации DN110, 87°",
+          "supplierSku": "DEMO-004",
+          "quantity": 10,
+          "unit": "шт.",
+          "unitPriceKopecks": 45500,
+          "lineTotalKopecks": 455000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 5,
+          "clientName": "Тройник DN110 45°",
+          "supplierName": "Тройник ПВХ для наружной канализации DN110, 45°",
+          "supplierSku": "DEMO-005",
+          "quantity": 6,
+          "unit": "шт.",
+          "unitPriceKopecks": 98000,
+          "lineTotalKopecks": 588000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 6,
+          "clientName": "Муфта DN110",
+          "supplierName": "Муфта ПВХ соединительная для наружной канализации DN110",
+          "supplierSku": "DEMO-006",
+          "quantity": 14,
+          "unit": "шт.",
+          "unitPriceKopecks": 26500,
+          "lineTotalKopecks": 371000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 7,
+          "clientName": "Заглушка DN110",
+          "supplierName": "Заглушка ПВХ для наружной канализации DN110",
+          "supplierSku": "DEMO-007",
+          "quantity": 8,
+          "unit": "шт.",
+          "unitPriceKopecks": 19000,
+          "lineTotalKopecks": 152000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 8,
+          "clientName": "Труба DN160, 3 м",
+          "supplierName": "Труба ПВХ для наружной канализации DN160 SN4, 3000 мм",
+          "supplierSku": "DEMO-008",
+          "quantity": 10,
+          "unit": "шт.",
+          "unitPriceKopecks": 487000,
+          "lineTotalKopecks": 4870000,
+          "shippingEta": "5-7 рабочих дней после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 9,
+          "clientName": "Клапан обратный DN110",
+          "supplierName": "Клапан обратный канализационный DN110",
+          "supplierSku": "DEMO-009",
+          "quantity": 2,
+          "unit": "шт.",
+          "unitPriceKopecks": 862100,
+          "lineTotalKopecks": 1724200,
+          "shippingEta": "5-7 рабочих дней после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 10,
+          "clientName": "Тройник DN160/110 45°",
+          "supplierName": null,
+          "supplierSku": null,
+          "quantity": 4,
+          "unit": "шт.",
+          "unitPriceKopecks": null,
+          "lineTotalKopecks": null,
+          "shippingEta": null,
+          "status": "pending"
+        },
+        {
+          "id": 11,
+          "clientName": "Отвод DN160 45°",
+          "supplierName": null,
+          "supplierSku": null,
+          "quantity": 6,
+          "unit": "шт.",
+          "unitPriceKopecks": null,
+          "lineTotalKopecks": null,
+          "shippingEta": null,
+          "status": "pending"
+        }
+      ],
+      "paymentDueAt": null
+    },
+    {
+      "number": "853940",
+      "processingStatus": "offer_ready",
+      "paymentStatus": "unpaid",
+      "payer": {
+        "name": "ООО Учебный покупатель",
+        "inn": "0000000000",
+        "kpp": "000000000",
+        "address": "Учебный адрес, дом 0",
+        "email": "buyer@example.com",
+        "isFictional": true,
+        "note": "Вымышленные учебные реквизиты. Не для реальных платежей."
+      },
+      "invoice": {
+        "number": "DEMO-853940",
+        "filename": "invoice-853940.pdf",
+        "url": "invoices/invoice-853940.pdf",
+        "isTraining": true,
+        "note": "Учебный счёт по всем 8 позициям. Оплата не поступила. Оплатить до 10 января 2027. Не для реальных платежей."
+      },
+      "items": [
+        {
+          "id": 1,
+          "clientName": "Автоматический выключатель 1P 16А, х-ка C",
+          "supplierName": "IEK ВА47-29 1P 16A 4,5кА х-ка C",
+          "supplierSku": "EL-001",
+          "quantity": 30,
+          "unit": "шт.",
+          "unitPriceKopecks": 41200,
+          "lineTotalKopecks": 1236000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 2,
+          "clientName": "УЗИП ограничитель перенапряжения класса II, 3+N/PE",
+          "supplierName": "OBO V20-C 3+NPE 280 В",
+          "supplierSku": "EL-002",
+          "quantity": 3,
+          "unit": "шт.",
+          "unitPriceKopecks": 312500,
+          "lineTotalKopecks": 937500,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 3,
+          "clientName": "Кабель силовой ВВГнг(А)-LS 3×2,5",
+          "supplierName": "ВВГнг(А)-LS 3×2,5, ГОСТ",
+          "supplierSku": "EL-003",
+          "quantity": 250,
+          "unit": "м",
+          "unitPriceKopecks": 9800,
+          "lineTotalKopecks": 2450000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 4,
+          "clientName": "Кабель силовой ВВГнг(А)-LS 5×10",
+          "supplierName": "ВВГнг(А)-LS 5×10, ГОСТ",
+          "supplierSku": "EL-004",
+          "quantity": 60,
+          "unit": "м",
+          "unitPriceKopecks": 41200,
+          "lineTotalKopecks": 2472000,
+          "shippingEta": "5-7 рабочих дней после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 5,
+          "clientName": "Щит навесной на 24 модуля, IP40",
+          "supplierName": "ЩРн-24з IEK, навесной, IP40",
+          "supplierSku": "EL-005",
+          "quantity": 3,
+          "unit": "шт.",
+          "unitPriceKopecks": 612000,
+          "lineTotalKopecks": 1836000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 6,
+          "clientName": "Контактор модульный 25А, 2NO",
+          "supplierName": "IEK КМ20-25, 25А, 2NO",
+          "supplierSku": "EL-006",
+          "quantity": 4,
+          "unit": "шт.",
+          "unitPriceKopecks": 89000,
+          "lineTotalKopecks": 356000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 7,
+          "clientName": "Шина нулевая на DIN-рейку 8×12",
+          "supplierName": "DKC 02120, 8×12 мм, 1 м",
+          "supplierSku": "EL-007",
+          "quantity": 5,
+          "unit": "шт.",
+          "unitPriceKopecks": 142000,
+          "lineTotalKopecks": 710000,
+          "shippingEta": "5-7 рабочих дней после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 8,
+          "clientName": "Шкаф распределительный напольный 1800×600×400 мм, IP54",
+          "supplierName": "Шкаф DKC 1800×600×400, напольный, IP54",
+          "supplierSku": "EL-008",
+          "quantity": 1,
+          "unit": "шт.",
+          "unitPriceKopecks": 1875000,
+          "lineTotalKopecks": 1875000,
+          "shippingEta": "5-7 рабочих дней после оплаты",
+          "status": "matched"
+        }
+      ],
+      "paymentDueAt": "2027-01-10"
+    },
+    {
+      "number": "853945",
+      "processingStatus": "matching",
+      "paymentStatus": "unpaid",
+      "payer": {
+        "name": "ООО Учебный покупатель",
+        "inn": "0000000000",
+        "kpp": "000000000",
+        "address": "Учебный адрес, дом 0",
+        "email": "buyer@example.com",
+        "isFictional": true,
+        "note": "Вымышленные учебные реквизиты. Не для реальных платежей."
+      },
+      "invoice": {
+        "number": "DEMO-853945",
+        "filename": "invoice-853945.pdf",
+        "url": "invoices/invoice-853945.pdf",
+        "isTraining": true,
+        "note": "Предварительный учебный счёт по 5 подобранным позициям из 7. Позиция 5 ожидает подбора и в сумму не входит. Позиция 6 не найдена и в сумму не входит. Не для реальных платежей."
+      },
+      "items": [
+        {
+          "id": 1,
+          "clientName": "Воздуховод оцинкованный Ø160, 1,25 м",
+          "supplierName": "Воздуховод оцинкованный круглый Ø160, 1250 мм",
+          "supplierSku": "VNT-001",
+          "quantity": 12,
+          "unit": "шт.",
+          "unitPriceKopecks": 185000,
+          "lineTotalKopecks": 2220000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 2,
+          "clientName": "Отвод оцинкованный Ø160, 90°",
+          "supplierName": "Отвод оцинкованный Ø160, 90°, круглый",
+          "supplierSku": "VNT-002",
+          "quantity": 8,
+          "unit": "шт.",
+          "unitPriceKopecks": 92000,
+          "lineTotalKopecks": 736000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 3,
+          "clientName": "Хомут быстросъёмный Ø160",
+          "supplierName": "Хомут быстросъёмный с уплотнителем Ø160",
+          "supplierSku": "VNT-003",
+          "quantity": 16,
+          "unit": "шт.",
+          "unitPriceKopecks": 18500,
+          "lineTotalKopecks": 296000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 4,
+          "clientName": "Решётка вентиляционная 200×200 мм",
+          "supplierName": "Решётка вентиляционная наружная 200×200 мм, белая",
+          "supplierSku": "VNT-004",
+          "quantity": 10,
+          "unit": "шт.",
+          "unitPriceKopecks": 64000,
+          "lineTotalKopecks": 640000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 5,
+          "clientName": "Фильтр карманный G4 592×592×360 мм",
+          "supplierName": null,
+          "supplierSku": null,
+          "quantity": 4,
+          "unit": "шт.",
+          "unitPriceKopecks": null,
+          "lineTotalKopecks": null,
+          "shippingEta": null,
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "clientName": "Клапан обратный Ø160",
+          "supplierName": null,
+          "supplierSku": null,
+          "quantity": 3,
+          "unit": "шт.",
+          "unitPriceKopecks": null,
+          "lineTotalKopecks": null,
+          "shippingEta": null,
+          "status": "unavailable"
+        },
+        {
+          "id": 7,
+          "clientName": "Шумоглушитель канальный Ø160, 600 мм",
+          "supplierName": "Шумоглушитель круглый Ø160, длина 600 мм",
+          "supplierSku": "VNT-007",
+          "quantity": 4,
+          "unit": "шт.",
+          "unitPriceKopecks": 312000,
+          "lineTotalKopecks": 1248000,
+          "shippingEta": "5-7 рабочих дней после оплаты",
+          "status": "matched"
+        }
+      ],
+      "paymentDueAt": null
+    },
+    {
+      "number": "853955",
+      "processingStatus": "shipping",
+      "paymentStatus": "paid",
+      "payer": {
+        "name": "ООО Учебный покупатель",
+        "inn": "0000000000",
+        "kpp": "000000000",
+        "address": "Учебный адрес, дом 0",
+        "email": "buyer@example.com",
+        "isFictional": true,
+        "note": "Вымышленные учебные реквизиты. Не для реальных платежей."
+      },
+      "invoice": {
+        "number": "DEMO-853955",
+        "filename": "invoice-853955.pdf",
+        "url": "invoices/invoice-853955.pdf",
+        "isTraining": true,
+        "note": "Учебный счёт по всем 12 позициям. Оплата поступила. Не для реальных платежей."
+      },
+      "items": [
+        {
+          "id": 1,
+          "clientName": "Автоматический выключатель 3P 40А, х-ка C",
+          "supplierName": "IEK ВА47-29 3P 40A 4,5кА х-ка C",
+          "supplierSku": "ACC-001",
+          "quantity": 6,
+          "unit": "шт.",
+          "unitPriceKopecks": 128000,
+          "lineTotalKopecks": 768000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 2,
+          "clientName": "Дифференциальный автомат 1P+N 16А, 30 мА",
+          "supplierName": "IEK АВДТ32 16A 30мА х-ка C",
+          "supplierSku": "ACC-002",
+          "quantity": 10,
+          "unit": "шт.",
+          "unitPriceKopecks": 215000,
+          "lineTotalKopecks": 2150000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 3,
+          "clientName": "Реле контроля напряжения 1P+N",
+          "supplierName": "Digitop VP-63A, 1P+N",
+          "supplierSku": "ACC-003",
+          "quantity": 3,
+          "unit": "шт.",
+          "unitPriceKopecks": 189000,
+          "lineTotalKopecks": 567000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 4,
+          "clientName": "Кабель силовой NYM 3×1,5",
+          "supplierName": "NYM 3×1,5, ГОСТ, бухта 1 кВ",
+          "supplierSku": "ACC-004",
+          "quantity": 200,
+          "unit": "м",
+          "unitPriceKopecks": 7800,
+          "lineTotalKopecks": 1560000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 5,
+          "clientName": "Кабель силовой NYM 5×6",
+          "supplierName": "NYM 5×6, ГОСТ, бухта 1 кВ",
+          "supplierSku": "ACC-005",
+          "quantity": 40,
+          "unit": "м",
+          "unitPriceKopecks": 41200,
+          "lineTotalKopecks": 1648000,
+          "shippingEta": "5-7 рабочих дней после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 6,
+          "clientName": "Гофрированная труба ПВХ 20 мм с зондом",
+          "supplierName": "DKC 91920, ПВХ, 20 мм, с зондом",
+          "supplierSku": "ACC-006",
+          "quantity": 100,
+          "unit": "м",
+          "unitPriceKopecks": 1850,
+          "lineTotalKopecks": 185000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 7,
+          "clientName": "Кабель-канал 40×25 мм, белый",
+          "supplierName": "IEK Ecoline 40×25, белый",
+          "supplierSku": "ACC-007",
+          "quantity": 48,
+          "unit": "м",
+          "unitPriceKopecks": 8900,
+          "lineTotalKopecks": 427200,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 8,
+          "clientName": "Розетка на DIN-рейку 16А",
+          "supplierName": "IEK РАр10-3-ОП, 16А, на DIN-рейку",
+          "supplierSku": "ACC-008",
+          "quantity": 8,
+          "unit": "шт.",
+          "unitPriceKopecks": 24500,
+          "lineTotalKopecks": 196000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 9,
+          "clientName": "Наконечник НШВИ 2,5 мм²",
+          "supplierName": "КВТ НШВИ 2,5-8",
+          "supplierSku": "ACC-009",
+          "quantity": 200,
+          "unit": "шт.",
+          "unitPriceKopecks": 180,
+          "lineTotalKopecks": 36000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 10,
+          "clientName": "DIN-рейка 35 мм, 1 м",
+          "supplierName": "DKC 02140, 35 мм, 1 м",
+          "supplierSku": "ACC-010",
+          "quantity": 12,
+          "unit": "шт.",
+          "unitPriceKopecks": 12500,
+          "lineTotalKopecks": 150000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 11,
+          "clientName": "Маркировка кабельная, набор",
+          "supplierName": "КВТ МКН, набор маркеров",
+          "supplierSku": "ACC-011",
+          "quantity": 5,
+          "unit": "шт.",
+          "unitPriceKopecks": 34000,
+          "lineTotalKopecks": 170000,
+          "shippingEta": "5-7 рабочих дней после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 12,
+          "clientName": "Сальник PG16, IP54",
+          "supplierName": "DKC 52800, PG16, IP54",
+          "supplierSku": "ACC-012",
+          "quantity": 40,
+          "unit": "шт.",
+          "unitPriceKopecks": 4200,
+          "lineTotalKopecks": 168000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        }
+      ],
+      "paymentDueAt": null
+    },
+    {
+      "number": "853960",
+      "processingStatus": "completed",
+      "paymentStatus": "paid",
+      "payer": {
+        "name": "ООО Учебный покупатель",
+        "inn": "0000000000",
+        "kpp": "000000000",
+        "address": "Учебный адрес, дом 0",
+        "email": "buyer@example.com",
+        "isFictional": true,
+        "note": "Вымышленные учебные реквизиты. Не для реальных платежей."
+      },
+      "invoice": {
+        "number": "DEMO-853960",
+        "filename": "invoice-853960.pdf",
+        "url": "invoices/invoice-853960.pdf",
+        "isTraining": true,
+        "note": "Учебный счёт по всем 5 позициям. Оплата поступила. Не для реальных платежей."
+      },
+      "items": [
+        {
+          "id": 1,
+          "clientName": "Светильник LED офисный Armstrong 595×595, 36 Вт, 4000 K",
+          "supplierName": "Gauss Office 595 36W 4000K",
+          "supplierSku": "LGT-001",
+          "quantity": 24,
+          "unit": "шт.",
+          "unitPriceKopecks": 189000,
+          "lineTotalKopecks": 4536000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 2,
+          "clientName": "Светильник LED линейный подвесной 1500 мм, 48 Вт",
+          "supplierName": "Gauss Linear Suspended 1500 48W",
+          "supplierSku": "LGT-002",
+          "quantity": 10,
+          "unit": "шт.",
+          "unitPriceKopecks": 312000,
+          "lineTotalKopecks": 3120000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 3,
+          "clientName": "Бра LED офисное 12 Вт, 4000 K",
+          "supplierName": "Navigator NBL-W 12W 4000K",
+          "supplierSku": "LGT-003",
+          "quantity": 8,
+          "unit": "шт.",
+          "unitPriceKopecks": 24500,
+          "lineTotalKopecks": 196000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 4,
+          "clientName": "Светильник аварийный LED 3 Вт, 3 часа",
+          "supplierName": "SKAT LT-301 LED",
+          "supplierSku": "LGT-004",
+          "quantity": 6,
+          "unit": "шт.",
+          "unitPriceKopecks": 87500,
+          "lineTotalKopecks": 525000,
+          "shippingEta": "5-7 рабочих дней после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 5,
+          "clientName": "Датчик присутствия потолочный 360°, IP20",
+          "supplierName": "IEK ДД-024 360°, IP20",
+          "supplierSku": "LGT-005",
+          "quantity": 4,
+          "unit": "шт.",
+          "unitPriceKopecks": 56800,
+          "lineTotalKopecks": 227200,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        }
+      ],
+      "paymentDueAt": null
+    },
+    {
+      "number": "853980",
+      "processingStatus": "offer_ready",
+      "paymentStatus": "unpaid",
+      "paymentDueAt": "2027-01-15",
+      "payer": {
+        "name": "ООО Учебный покупатель",
+        "inn": "0000000000",
+        "kpp": "000000000",
+        "address": "Учебный адрес, дом 0",
+        "email": "buyer@example.com",
+        "isFictional": true,
+        "note": "Вымышленные учебные реквизиты. Не для реальных платежей."
+      },
+      "invoice": {
+        "number": "DEMO-853980",
+        "filename": "invoice-853980.pdf",
+        "url": "invoices/invoice-853980.pdf",
+        "isTraining": true,
+        "note": "Учебный счёт по 7 найденным позициям из 8. Позиция 8 не найдена и в сумму не входит. Оплата не поступила. Не для реальных платежей."
+      },
+      "items": [
+        {
+          "id": 1,
+          "clientName": "Саморез универсальный 4,2×75",
+          "supplierName": "Саморез универсальный 4,2×75, жёлтый цинк",
+          "supplierSku": "FST-001",
+          "quantity": 500,
+          "unit": "шт.",
+          "unitPriceKopecks": 850,
+          "lineTotalKopecks": 425000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 2,
+          "clientName": "Дюбель распорный 8×40",
+          "supplierName": "Дюбель распорный 8×40, нейлон",
+          "supplierSku": "FST-002",
+          "quantity": 400,
+          "unit": "шт.",
+          "unitPriceKopecks": 420,
+          "lineTotalKopecks": 168000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 3,
+          "clientName": "Анкер клиновой 10×100",
+          "supplierName": "Анкер клиновой 10×100, оцинкованный",
+          "supplierSku": "FST-003",
+          "quantity": 80,
+          "unit": "шт.",
+          "unitPriceKopecks": 2800,
+          "lineTotalKopecks": 224000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 4,
+          "clientName": "Перфолента монтажная 20×0,7 мм",
+          "supplierName": "Перфолента 20×0,7 мм, оцинкованная, 25 м",
+          "supplierSku": "FST-004",
+          "quantity": 10,
+          "unit": "шт.",
+          "unitPriceKopecks": 18500,
+          "lineTotalKopecks": 185000,
+          "shippingEta": "5-7 рабочих дней после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 5,
+          "clientName": "Уголок крепёжный 50×50×35",
+          "supplierName": "Уголок крепёжный 50×50×35, оцинкованный",
+          "supplierSku": "FST-005",
+          "quantity": 40,
+          "unit": "шт.",
+          "unitPriceKopecks": 2250,
+          "lineTotalKopecks": 90000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 6,
+          "clientName": "Шпилька резьбовая М10, 1 м",
+          "supplierName": "Шпилька резьбовая М10×1000, DIN 975",
+          "supplierSku": "FST-006",
+          "quantity": 20,
+          "unit": "шт.",
+          "unitPriceKopecks": 6500,
+          "lineTotalKopecks": 130000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 7,
+          "clientName": "Гайка шестигранная М10",
+          "supplierName": "Гайка шестигранная М10, DIN 934",
+          "supplierSku": "FST-007",
+          "quantity": 100,
+          "unit": "шт.",
+          "unitPriceKopecks": 680,
+          "lineTotalKopecks": 68000,
+          "shippingEta": "2-3 рабочих дня после оплаты",
+          "status": "matched"
+        },
+        {
+          "id": 8,
+          "clientName": "Химический анкер 300 мл",
+          "supplierName": null,
+          "supplierSku": null,
+          "quantity": 6,
+          "unit": "шт.",
+          "unitPriceKopecks": null,
+          "lineTotalKopecks": null,
+          "shippingEta": null,
+          "status": "unavailable"
+        }
+      ]
+    },
+    {
+      "number": "853990",
+      "processingStatus": "cancelled",
+      "paymentStatus": "unpaid",
+      "paymentDueAt": null,
+      "cancelReason": "nothing_found",
+      "cancelledFrom": "matching",
+      "statusHistory": [
+        { "status": "received", "at": "2026-12-10" },
+        { "status": "matching", "at": "2026-12-11" },
+        { "status": "cancelled", "at": "2026-12-12" }
+      ],
+      "payer": {
+        "name": "ООО Учебный покупатель",
+        "inn": "0000000000",
+        "kpp": "000000000",
+        "address": "Учебный адрес, дом 0",
+        "email": "buyer@example.com",
+        "isFictional": true,
+        "note": "Вымышленные учебные реквизиты. Не для реальных платежей."
+      },
+      "invoice": null,
+      "items": [
+        {
+          "id": 1,
+          "clientName": "Насос циркуляционный 25-60, 180 мм",
+          "supplierName": null,
+          "supplierSku": null,
+          "quantity": 2,
+          "unit": "шт.",
+          "unitPriceKopecks": null,
+          "lineTotalKopecks": null,
+          "shippingEta": null,
+          "status": "unavailable"
+        },
+        {
+          "id": 2,
+          "clientName": "Расширительный бак 24 л",
+          "supplierName": null,
+          "supplierSku": null,
+          "quantity": 1,
+          "unit": "шт.",
+          "unitPriceKopecks": null,
+          "lineTotalKopecks": null,
+          "shippingEta": null,
+          "status": "unavailable"
+        },
+        {
+          "id": 3,
+          "clientName": "Группа безопасности котла 1\"",
+          "supplierName": null,
+          "supplierSku": null,
+          "quantity": 1,
+          "unit": "шт.",
+          "unitPriceKopecks": null,
+          "lineTotalKopecks": null,
+          "shippingEta": null,
+          "status": "unavailable"
+        }
+      ]
+    }
+  ]
+}
